@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>PassGuard | Password Security Platform</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"
+            defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <nav>
+        <a href="/" class="logo">🛡 PassGuard</a>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#checker">Password Check</a>
+            <a href="#generator">Generator</a>
+            <a href="#about">About</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+
+    <header class="hero">
+
+        <div class="shield">🛡</div>
+
+        <div class="tag">
+            ADVANCED PASSWORD SECURITY PLATFORM
+        </div>
+
+        <h1>Is your password <span>secure?</span></h1>
+
+        <p>
+            Discover whether your password has been compromised
+            in known data breaches and strengthen your digital security.
+        </p>
+
+    </header>
+
+    <main>
+
+        <!-- Password Checker -->
+
+        <section class="panel" id="checker">
+
+            <h2>Password Security Analyzer</h2>
+
+            <p class="subtitle">
+                Analyze your password strength and check for known breaches.
+            </p>
+
+            <label for="password">Enter your password</label>
+
+            <div class="input-group">
+
+                <input type="password"
+                       id="password"
+                       placeholder="Enter a password..."
+                       autocomplete="off"
+                       maxlength="256">
+
+                <button id="toggle">Show</button>
+
+            </div>
+
+            <progress id="strength-bar"
+                      max="100"
+                      value="0">
+            </progress>
+
+            <p id="strength-text">
+                Enter a password to begin.
+            </p>
+
+            <ul id="suggestions"></ul>
+
+            <button class="primary" id="check-button">
+                Check Password Breach
+            </button>
+
+            <div id="breach-result"
+                 aria-live="polite"></div>
+
+            <p class="privacy">
+                🔒 Raw passwords are processed locally in your browser.
+            </p>
+
+        </section>
+
+        <!-- Feature Cards -->
+
+        <section class="features">
+
+            <article class="feature">
+
+                <div class="feature-icon">🛡</div>
+
+                <h3>Strength Analysis</h3>
+
+                <p>
+                    Identify weak and predictable passwords
+                    using real-time security analysis.
+                </p>
+
+            </article>
+
+            <article class="feature">
+
+                <div class="feature-icon">🔍</div>
+
+                <h3>Breach Detection</h3>
+
+                <p>
+                    Check whether your password appears
+                    in known data breaches.
+                </p>
+
+            </article>
+
+            <article class="feature">
+
+                <div class="feature-icon">🔐</div>
+
+                <h3>Privacy First</h3>
+
+                <p>
+                    Browser-side processing protects
+                    your raw password.
+                </p>
+
+            </article>
+
+        </section>
+
+        <!-- Password Generator -->
+
+        <section class="panel" id="generator">
+
+            <h2>Secure Password Generator</h2>
+
+            <p class="subtitle">
+                Generate strong and unique passwords.
+            </p>
+
+            <label for="length">
+                Password Length:
+                <span id="length-value">20</span>
+            </label>
+
+            <input type="range"
+                   id="length"
+                   min="12"
+                   max="64"
+                   value="20">
+
+            <div class="options">
+
+                <label>
+                    <input type="checkbox" id="upper" checked>
+                    Uppercase
+                </label>
+
+                <label>
+                    <input type="checkbox" id="lower" checked>
+                    Lowercase
+                </label>
+
+                <label>
+                    <input type="checkbox" id="numbers" checked>
+                    Numbers
+                </label>
+
+                <label>
+                    <input type="checkbox" id="symbols" checked>
+                    Symbols
+                </label>
+
+            </div>
+
+            <div class="input-group">
+
+                <input type="text"
+                       id="generated"
+                       placeholder="Generated password"
+                       autocomplete="off"
+                       readonly>
+
+                <button id="copy-button">Copy</button>
+
+            </div>
+
+            <button class="primary" id="generate-button">
+                Generate Secure Password
+            </button>
+
+            <p id="generator-message"
+               aria-live="polite"></p>
+
+        </section>
+
+        <!-- About Section -->
+
+        <section class="panel" id="about">
+
+            <h2>About PassGuard</h2>
+
+            <p>
+                PassGuard is a cybersecurity awareness platform
+                designed to help users identify weak and compromised
+                passwords and improve their digital security.
+            </p>
+
+            <h3>Password Security Tips</h3>
+
+            <ul class="tips">
+
+                <li>Use long and unique passwords.</li>
+
+                <li>Avoid reusing passwords across websites.</li>
+
+                <li>Enable multi-factor authentication.</li>
+
+                <li>Use a trusted password manager.</li>
+
+                <li>Change compromised passwords immediately.</li>
+
+            </ul>
+
+            <p>
+                Breach data provided by
+
+                <a href="https://haveibeenpwned.com/Passwords"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Have I Been Pwned
+
+                </a>.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <h3>🛡 PassGuard</h3>
+
+        <p>
+            Protect your passwords. Protect your digital identity.
+        </p>
+
+        <p>
+            © 2026 PassGuard | Cybersecurity Project
+        </p>
+
+        <p>Security • Privacy • Awareness</p>
+
+    </footer>
+
+</body>
+</html>
