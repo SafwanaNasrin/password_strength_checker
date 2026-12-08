@@ -1,0 +1,41 @@
+name: PassGuard Container Security
+
+on:
+  push:
+    branches:
+      - passguard-web
+
+  pull_request:
+    branches:
+      - passguard-web
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  container-security:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t passguard:ci .
+
+      - name: Run Trivy vulnerability scan
+        uses: aquasecurity/trivy-action@0.33.1
+        with:
+          image-ref: passguard:ci
+          format: table
+          output: trivy-report.txt
+          severity: HIGH,CRITICAL
+          exit-code: '0'
+
+      - name: Upload security report
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivy-security-report
+          path: trivy-report.txt
